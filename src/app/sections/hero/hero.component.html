@@ -1,0 +1,66 @@
+<section id="home" class="hero">
+  <div class="hero__container">
+    <div class="hero__content">
+      
+
+      <h1 class="hero__greeting">
+        {{ profile()?.firstName }} <span class="hero__greeting--last-name">{{ profile()?.lastName }}</span>
+      </h1>
+      <div class="hero__role">
+  <div class="hero__role-inner">
+    <strong>
+       {{ profile()?.professionalTitle }}
+    </strong>
+  </div>
+</div>
+      <h2 class="hero__title">
+        I design systems.
+        <span>I build software.</span>
+      </h2>
+
+      <p class="hero__description">
+        {{ profile()?.headline }}
+      </p>
+
+      <div class="hero__actions">
+        <p-button
+          label="View My Work"
+          icon="pi pi-arrow-down-right"
+          iconPos="right"
+          (onClick)="openGitHub()"
+        />
+
+        <p-button
+          label="Contact Me"
+          icon="pi pi-send"
+          severity="secondary"
+          [outlined]="true"
+          (onClick)="scrollTo('contact')"
+        />
+      </div>
+
+      <div class="hero__highlights">
+        <div class="hero__highlight">
+          <strong>7+</strong>
+          <span>Years in systems analysis</span>
+        </div>
+
+        <div class="hero__highlight">
+          <strong>Full stack</strong>
+          <span>Java, Spring Boot and Angular</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__orange-glow"></div>
+
+      <img
+        src="/images/jade-kearns-hero.png"
+        alt="Jade Kearns with an orange software-development blueprint design"
+      />
+
+
+    </div>
+  </div>
+</section>

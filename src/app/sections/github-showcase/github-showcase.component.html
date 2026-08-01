@@ -1,0 +1,82 @@
+<section class="github-showcase" id="github" aria-labelledby="github-showcase-heading">
+  <span class="github-showcase__section-number" aria-hidden="true"> 06 </span>
+
+  <div class="github-showcase__blueprint github-showcase__blueprint--top" aria-hidden="true"></div>
+
+  <div
+    class="github-showcase__blueprint github-showcase__blueprint--bottom"
+    aria-hidden="true"
+  ></div>
+
+  <div class="github-showcase__container">
+    <div class="github-showcase__content">
+      <p class="github-showcase__eyebrow">
+        <span aria-hidden="true"></span>
+        Beyond the code
+      </p>
+
+      <h2 id="github-showcase-heading">
+        <span>My GitHub</span>
+      </h2>
+
+      <div class="github-showcase__heading-line" aria-hidden="true"></div>
+
+      <p class="github-showcase__introduction">
+        A growing collection of personal builds, technical experiments and practical solutions
+        created with Java, Spring Boot and Angular.
+      </p>
+
+      @if (githubUrl(); as url) {
+        <a
+          class="github-showcase__button"
+          [href]="githubUrl()"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Explore Jade Kearns on GitHub in a new tab"
+        >
+          <span>Explore My GitHub</span>
+
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <path d="M5 16h20"></path>
+            <path d="m18 8 8 8-8 8"></path>
+          </svg>
+        </a>
+      }
+
+      <ul class="github-showcase__highlights">
+        <li>
+          <span class="github-showcase__highlight-icon" aria-hidden="true">
+            <i class="github-showcase__cube"></i>
+          </span>
+
+          <strong>Personal builds</strong>
+        </li>
+
+        <li>
+          <span class="github-showcase__highlight-icon" aria-hidden="true">
+            <i class="github-showcase__bulb"></i>
+          </span>
+
+          <strong>Technical experiments</strong>
+        </li>
+
+        <li>
+          <span class="github-showcase__highlight-icon" aria-hidden="true">
+            <i class="github-showcase__book"></i>
+          </span>
+
+          <strong>Continuous learning</strong>
+        </li>
+      </ul>
+    </div>
+
+    <figure class="github-showcase__visual">
+      <img
+        src="/images/github-blueprint-transparent.png"
+        alt="Technical blueprint showing Angular code, a terminal and Git branches"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+  </div>
+</section>

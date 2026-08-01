@@ -1,0 +1,98 @@
+<footer class="footer" id="contact" aria-labelledby="footer-heading">
+  <div class="footer__accent" aria-hidden="true"></div>
+
+  <div class="footer__container">
+    <div class="footer__main">
+      <section class="footer__invitation">
+        <p class="footer__eyebrow">Let’s connect</p>
+
+        <h2 id="footer-heading" class="footer__heading">
+          Let’s build something
+          <span>meaningful.</span>
+        </h2>
+
+        <p class="footer__introduction">
+          Open to opportunities, collaborations and conversations about thoughtful software.
+        </p>
+
+        @if (emailHref(); as emailUrl) {
+          <a
+            class="footer__button"
+            [href]="emailUrl"
+            [attr.aria-label]="'Send an email to ' + emailAddress()"
+          >
+            <span>Get in touch</span>
+
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <path d="M5 16h20"></path>
+              <path d="m18 8 8 8-8 8"></path>
+            </svg>
+          </a>
+        }
+      </section>
+
+      <div class="footer__links">
+        <nav class="footer__link-group" aria-label="Contact links">
+          <h3>Contact</h3>
+
+          @if (emailHref(); as emailUrl) {
+            <a [href]="emailUrl"> Email </a>
+          }
+
+          @if (linkedInUrl(); as url) {
+            <a [href]="url" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+              <span class="footer__external" aria-hidden="true">↗</span>
+            </a>
+          }
+
+          @if (githubUrl(); as url) {
+            <a [href]="url" target="_blank" rel="noopener noreferrer">
+              GitHub
+              <span class="footer__external" aria-hidden="true">↗</span>
+            </a>
+          }
+        </nav>
+
+        <nav class="footer__link-group" aria-label="Portfolio navigation">
+          <h3>Explore</h3>
+
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+          <a href="#career-endorsements">Endorsements</a>
+          <a href="#github">GitHub</a>
+        </nav>
+      </div>
+
+      <figure class="footer__visual">
+        <img
+          src="images/portfolio-architecture-sketched.png"
+          alt="Sketched software architecture connecting a Spring Boot API, Angular application, authentication, database and feature modules"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__identity">
+        <strong>Jade Kearns</strong>
+        <span>System Analyst · Software Developer</span>
+      </div>
+
+      <p class="footer__copyright">© {{ currentYear }} Jade Kearns</p>
+
+      <button
+        class="footer__back-to-top"
+        type="button"
+        (click)="scrollToTop()"
+        aria-label="Back to the top of the page"
+      >
+        <span>Back to top</span>
+        <span aria-hidden="true">↑</span>
+      </button>
+    </div>
+  </div>
+</footer>

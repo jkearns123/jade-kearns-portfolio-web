@@ -1,0 +1,85 @@
+<section class="education" id="education">
+  <div class="education__layout">
+    <header class="education__introduction">
+      <div class="education__title-row">
+        <span class="education__number" aria-hidden="true">04</span>
+
+        <div>
+          <p class="education__eyebrow">Academic foundation</p>
+          <h2>Education</h2>
+        </div>
+      </div>
+
+      <p class="education__summary">
+        My academic background combines formal software-development training
+        with a practical career built around technology, analysis and
+        continuous learning.
+      </p>
+    </header>
+
+    <div class="education__content">
+      @if (loading()) {
+        <div class="education__status">
+          <p-progress-spinner
+            ariaLabel="Loading education"
+            strokeWidth="4"
+            [style]="{ width: '42px', height: '42px' }"
+          />
+
+          <p>Loading education...</p>
+        </div>
+      } @else if (errorMessage()) {
+        <div class="education__error">
+          <p-message
+            severity="error"
+            [text]="errorMessage()!"
+          />
+
+          <p-button
+            label="Try again"
+            icon="pi pi-refresh"
+            severity="contrast"
+            (onClick)="loadEducation()"
+          />
+        </div>
+      } @else if (educationEntries().length === 0) {
+        <div class="education__status">
+          <i class="pi pi-graduation-cap"></i>
+          <p>No education information is currently available.</p>
+        </div>
+      } @else {
+        <div class="education__records">
+          @for (
+            education of educationEntries();
+            track education.publicId;
+            let index = $index
+          ) {
+            <article class="education__record">
+              <div class="education__year">
+                <span class="education__entry-number">
+                  {{ (index + 1).toString().padStart(2, '0') }}
+                </span>
+
+                <strong>
+                  {{ getCompletionYear(education) }}
+                </strong>
+              </div>
+
+              <div class="education__details">
+                <h3>{{ education.qualification }}</h3>
+
+                <p class="education__institution">
+                  {{ education.institution }}
+                </p>
+
+                <p class="education__description">
+                  {{ education.description }}
+                </p>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

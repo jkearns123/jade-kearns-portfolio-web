@@ -1,0 +1,519 @@
+:host {
+  display: block;
+}
+
+:host,
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+.hero {
+  position: relative;
+
+  min-height: calc(100svh - 96px);
+  padding: 28px 24px 48px;
+
+  overflow: hidden;
+
+  background: #ffffff;
+}
+
+.hero__container {
+  width: min(100%, var(--page-max-width, 1400px));
+  min-height: 650px;
+  margin: 0 auto;
+  padding: 36px 64px 52px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(380px, 0.92fr);
+  align-items: center;
+  gap: clamp(38px, 4vw, 64px);
+
+  background: #ffffff;
+}
+
+/* Content */
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+
+  min-width: 0;
+}
+
+.hero__greeting {
+  max-width: 780px;
+  margin: 14px 0 14px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.22em;
+
+  color: #202020;
+  font-size: clamp(2.8rem, 5.5vw, 5.4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+  text-transform: uppercase;
+}
+
+.hero__greeting--last-name {
+  color: #ff6c00;
+}
+
+/* Professional role */
+
+.hero__role {
+  max-width: 700px;
+  margin: 0 0 28px;
+}
+
+.hero__role-inner {
+  position: relative;
+
+  padding-left: 46px;
+
+  display: flex;
+  align-items: center;
+
+  &::before {
+    position: absolute;
+    top: 50%;
+    left: 0;
+
+    width: 32px;
+    height: 2px;
+
+    background: #ff6c00;
+
+    content: "";
+    transform: translateY(-50%);
+  }
+
+  strong {
+    color: #343434;
+    font-size: clamp(0.74rem, 1vw, 0.9rem);
+    font-weight: 700;
+    line-height: 1.6;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+  }
+
+  span {
+    margin: 0 7px;
+
+    color: #ff6c00;
+  }
+}
+
+/* Main statement */
+
+.hero__title {
+  max-width: 700px;
+  margin: 0 0 22px;
+
+  color: #202020;
+  font-size: clamp(2rem, 3.5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+
+  span {
+    display: block;
+
+    color: #ff6c00;
+  }
+}
+
+.hero__description {
+  max-width: 620px;
+  margin: 0 0 30px;
+
+  color: var(--color-text-muted, #667085);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* Actions */
+
+.hero__actions {
+  margin-bottom: 42px;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Highlights */
+
+.hero__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.hero__highlight {
+  min-width: 190px;
+  padding: 0 30px;
+
+  display: grid;
+  align-content: start;
+  gap: 4px;
+
+  border-left: 1px solid rgb(32 32 32 / 14%);
+
+  &:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  strong {
+    color: #202020;
+    font-size: 1.05rem;
+    font-weight: 750;
+    line-height: 1.35;
+  }
+
+  span {
+    max-width: 175px;
+
+    color: var(--color-text-muted, #667085);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+}
+
+/* Portrait */
+
+.hero__visual {
+  position: relative;
+  isolation: isolate;
+
+  align-self: end;
+  min-width: 0;
+  min-height: 540px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  img {
+    position: relative;
+    z-index: 2;
+
+    display: block;
+
+    width: min(100%, 520px);
+    max-height: 590px;
+
+    object-fit: contain;
+    object-position: bottom;
+
+    filter: drop-shadow(0 24px 24px rgb(32 32 32 / 10%));
+  }
+}
+
+.hero__orange-glow {
+  position: absolute;
+  z-index: 0;
+  inset: 17% 8% 6%;
+
+  background: #ff6c00;
+  border-radius: 50%;
+
+  filter: blur(105px);
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+/* PrimeNG */
+
+:host ::ng-deep {
+  .hero__tag.p-tag {
+    padding: 8px 14px;
+
+    color: #ff6c00;
+    background: rgb(255 108 0 / 9%);
+    border: 1px solid rgb(255 108 0 / 24%);
+    border-radius: 999px;
+
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+  }
+
+  .hero__actions .p-button {
+    min-height: 52px;
+    padding: 0 22px;
+
+    color: #ffffff;
+    background: #ff6c00;
+    border-color: #ff6c00;
+    border-radius: 12px;
+
+    font-weight: 600;
+
+    transition:
+      color 180ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+
+    &:hover {
+      color: #ffffff;
+      background: #dc5d00;
+      border-color: #dc5d00;
+      box-shadow: 0 10px 22px rgb(255 108 0 / 20%);
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgb(255 108 0 / 22%);
+      outline-offset: 3px;
+    }
+  }
+
+  .hero__actions .p-button-outlined {
+    color: #202020;
+    background: transparent;
+    border-color: rgb(32 32 32 / 22%);
+
+    &:hover {
+      color: #ff6c00;
+      background: rgb(255 108 0 / 7%);
+      border-color: #ff6c00;
+      box-shadow: none;
+    }
+  }
+}
+
+/* Smaller desktop */
+
+@media (max-width: 1200px) {
+  .hero__container {
+    padding: 32px 46px 48px;
+
+    grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+    gap: 36px;
+  }
+
+  .hero__greeting {
+    font-size: clamp(2.6rem, 5vw, 4.4rem);
+  }
+
+  .hero__highlight {
+    padding-right: 22px;
+    padding-left: 22px;
+
+    &:first-child {
+      padding-left: 0;
+    }
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 960px) {
+  .hero {
+    min-height: auto;
+    padding: 24px 14px 42px;
+  }
+
+  .hero__container {
+    min-height: auto;
+    padding: 30px 32px 0;
+
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .hero__content {
+    text-align: center;
+  }
+
+  .hero__greeting,
+  .hero__role,
+  .hero__title,
+  .hero__description {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .hero__greeting,
+  .hero__actions,
+  .hero__highlights {
+    justify-content: center;
+  }
+
+  .hero__role-inner {
+    justify-content: center;
+  }
+
+  .hero__visual {
+    min-height: 430px;
+
+    img {
+      max-height: 500px;
+    }
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .hero {
+    padding: 20px 14px 30px;
+  }
+
+  .hero__container {
+    padding: 18px 8px 0;
+    gap: 26px;
+  }
+
+  .hero__greeting {
+    margin-top: 14px;
+    margin-bottom: 16px;
+
+    justify-content: center;
+    gap: 0.15em;
+
+    font-size: clamp(2.4rem, 12vw, 3.7rem);
+    line-height: 1;
+  }
+
+  .hero__role {
+    max-width: 360px;
+    margin-bottom: 24px;
+  }
+
+  .hero__role-inner {
+    padding-left: 0;
+
+    justify-content: center;
+
+    &::before {
+      display: none;
+    }
+
+    strong {
+      font-size: 0.68rem;
+      line-height: 1.75;
+      letter-spacing: 0.045em;
+    }
+  }
+
+  .hero__title {
+    max-width: 420px;
+    margin-bottom: 20px;
+
+    font-size: clamp(1.8rem, 9vw, 2.7rem);
+  }
+
+  .hero__description {
+    max-width: 500px;
+    margin-bottom: 28px;
+
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .hero__actions {
+    margin-bottom: 36px;
+
+    flex-direction: column;
+
+    p-button {
+      width: 100%;
+    }
+  }
+
+  :host ::ng-deep .hero__actions .p-button {
+    width: 100%;
+
+    justify-content: center;
+  }
+
+  .hero__highlights {
+    width: min(100%, 420px);
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+
+    text-align: left;
+  }
+
+  .hero__highlight {
+    min-width: 0;
+    padding: 0 0 0 16px;
+
+    border-left: 2px solid #ff6c00;
+
+    &:first-child {
+      padding-left: 16px;
+      border-left: 2px solid #ff6c00;
+    }
+
+    span {
+      max-width: none;
+    }
+  }
+
+  .hero__visual {
+    min-height: 340px;
+
+    img {
+      max-height: 390px;
+    }
+  }
+}
+
+/* Very small phones */
+
+@media (max-width: 380px) {
+  .hero {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .hero__greeting {
+    font-size: 2.35rem;
+  }
+
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  .hero__role-inner {
+    strong {
+      font-size: 0.64rem;
+    }
+
+    span {
+      display: block;
+      height: 0;
+      margin: 0;
+
+      overflow: hidden;
+    }
+  }
+
+  .hero__visual {
+    min-height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host ::ng-deep .hero__actions .p-button {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}

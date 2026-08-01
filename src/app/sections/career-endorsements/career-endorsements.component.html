@@ -1,0 +1,159 @@
+<section
+  class="endorsements"
+  id="career-endorsements"
+  aria-labelledby="career-endorsements-heading"
+>
+  <div class="endorsements__blueprint endorsements__blueprint--top"></div>
+  <div class="endorsements__blueprint endorsements__blueprint--bottom"></div>
+
+  <div class="endorsements__container">
+    <header class="endorsements__header">
+      <span class="endorsements__section-number" aria-hidden="true">
+        05
+      </span>
+
+      <div class="endorsements__heading">
+        <p class="endorsements__eyebrow">
+          Professional recognition
+        </p>
+
+        <h2 id="career-endorsements-heading">
+          Career<br />
+          Endorsements
+        </h2>
+
+        <p class="endorsements__introduction">
+          Reflections from professionals I have worked with throughout
+          my career, highlighting my contribution, work ethic and
+          approach to collaboration.
+        </p>
+      </div>
+    </header>
+
+    <div class="endorsements__content">
+      @if (loading()) {
+        <div
+          class="endorsements__loading"
+          aria-label="Loading career endorsements"
+        >
+          <div class="endorsements__loading-header">
+            <p-skeleton width="9rem" height="1.8rem" />
+            <p-skeleton width="4rem" height="1rem" />
+          </div>
+
+          <div class="endorsements__loading-quote">
+            <p-skeleton width="100%" height="2rem" />
+            <p-skeleton width="94%" height="2rem" />
+            <p-skeleton width="82%" height="2rem" />
+            <p-skeleton width="66%" height="2rem" />
+          </div>
+
+          <div class="endorsements__loading-person">
+            <p-skeleton width="12rem" height="1.2rem" />
+            <p-skeleton width="18rem" height="0.8rem" />
+          </div>
+        </div>
+      } @else if (errorMessage()) {
+        <div class="endorsements__state">
+          <p-message
+            severity="error"
+            [text]="errorMessage()!"
+          />
+
+          <p-button
+            label="Try again"
+            icon="pi pi-refresh"
+            severity="contrast"
+            [outlined]="true"
+            (onClick)="loadEndorsements()"
+          />
+        </div>
+      } @else if (endorsements().length === 0) {
+        <div class="endorsements__state">
+          <i class="pi pi-comments"></i>
+
+          <p>
+            No career endorsements are currently available.
+          </p>
+        </div>
+      } @else {
+        <div class="endorsements__carousel-wrapper">
+          <p-carousel
+            [value]="endorsements()"
+            [numVisible]="1"
+            [numScroll]="1"
+            [circular]="endorsements().length > 1"
+            [showIndicators]="false"
+            [showNavigators]="endorsements().length > 1"
+            (onPage)="onPageChange($event)"
+            styleClass="endorsements__carousel"
+          >
+            <ng-template
+              pTemplate="item"
+              let-endorsement
+              let-index="index"
+            >
+              <article class="endorsement">
+                <div class="endorsement__top">
+                  <div class="endorsement__issuer">
+                    <span class="endorsement__issuer-label">
+                      Endorsed by
+                    </span>
+
+                    <h3>
+                      {{ endorsement.issuerName }}
+                    </h3>
+
+                    @if (formatPosition(endorsement)) {
+                      <p>
+                        {{ formatPosition(endorsement) }}
+                      </p>
+                    }
+                  </div>
+                </div>
+
+                <div class="endorsement__quote-wrapper">
+                  <span
+                    class="endorsement__quote-mark"
+                    aria-hidden="true"
+                  >
+                    “
+                  </span>
+
+                  <blockquote class="endorsement__quote">
+                    {{ endorsement.summary }}
+                  </blockquote>
+                </div>
+
+                <footer class="endorsement__footer">
+
+                  <p-button
+                    label="Read more"
+                    icon="pi pi-external-link"
+                    iconPos="right"
+                    severity="contrast"
+                    [outlined]="true"
+                    (onClick)="openDocument(endorsement.publicId)"
+                    ariaLabel="Open full endorsement PDF"
+                  />
+                </footer>
+              </article>
+            </ng-template>
+          </p-carousel>
+
+          <div class="endorsements__progress">
+            <span class="endorsements__progress-current">
+              {{ formatNumber(currentIndex() + 1) }}
+            </span>
+
+            <span class="endorsements__progress-line"></span>
+
+            <span class="endorsements__progress-total">
+              {{ formatNumber(endorsements().length) }}
+            </span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

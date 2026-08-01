@@ -1,0 +1,315 @@
+:host {
+  display: block;
+}
+
+.portfolio-code-logo {
+  width: 46px;
+  height: 46px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ff6c00;
+  background: transparent;
+  border: 2px solid #ff6c00;
+  border-radius: 50%;
+
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  line-height: 1;
+  text-decoration: none;
+
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+
+  &:hover {
+    color: #ffffff;
+    background: #ff6c00;
+    box-shadow: 0 0 0 5px rgb(255 108 0 / 12%);
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #ff6c00;
+    outline-offset: 4px;
+  }
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 20px 24px 0;
+  transition: padding 180ms ease;
+}
+
+.site-header--scrolled {
+  padding-top: 12px;
+}
+
+:host ::ng-deep {
+  .portfolio-menubar.p-menubar {
+    width: min(100%, var(--page-max-width));
+    min-height: 74px;
+    margin: 0 auto;
+    padding: 12px 14px 12px 26px;
+
+    background:
+      radial-gradient(circle at top left, rgb(255 255 255 / 5%), transparent 34%),
+      linear-gradient(180deg, rgb(42 42 42 / 96%), rgb(24 24 24 / 96%));
+    border: 1px solid rgb(255 255 255 / 8%);
+    border-radius: 24px;
+    box-shadow: 0 18px 42px rgb(0 0 0 / 16%);
+    backdrop-filter: blur(16px);
+    transition:
+      min-height 180ms ease,
+      padding 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .portfolio-menubar {
+    position: relative;
+
+    .p-menubar-root-list {
+      position: absolute;
+      left: 50%;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 4px;
+      transform: translateX(-50%);
+    }
+
+    .p-menubar-end {
+      margin-left: auto;
+    }
+
+    .p-menubar-item-content {
+      border-radius: 999px;
+      transition:
+        background-color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+    }
+
+    .p-menubar-item-link {
+      padding: 10px 12px;
+      white-space: nowrap;
+    }
+
+    .p-menubar-item-label {
+      color: rgb(255 255 255 / 78%);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 180ms ease;
+    }
+
+    .p-menubar-item-content:hover {
+      background: rgb(255 108 0 / 12%);
+      box-shadow: inset 0 0 0 1px rgb(255 108 0 / 18%);
+      transform: translateY(-1px);
+
+      .p-menubar-item-label {
+        color: var(--color-primary);
+      }
+    }
+
+    .p-menubar-item.p-focus > .p-menubar-item-content,
+    .p-menubar-item.p-menubar-item-active > .p-menubar-item-content {
+      background: rgb(255 108 0 / 18%);
+      box-shadow: inset 0 0 0 1px rgb(255 108 0 / 30%);
+
+      .p-menubar-item-label {
+        color: #ffffff;
+      }
+    }
+
+    .p-menubar-button {
+      min-width: 46px;
+      min-height: 44px;
+      height: 44px;
+      margin-left: auto;
+      color: var(--color-white);
+      background: rgb(255 255 255 / 7%);
+      border: 1px solid rgb(255 255 255 / 10%);
+      border-radius: 14px;
+      transition:
+        color 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
+
+      &:hover {
+        color: var(--color-primary);
+        background: rgb(255 108 0 / 12%);
+        border-color: rgb(255 108 0 / 26%);
+        transform: translateY(-1px);
+      }
+    }
+  }
+
+  .site-header--scrolled .portfolio-menubar.p-menubar {
+    min-height: 58px;
+    padding-block: 6px;
+    border-color: rgb(255 255 255 / 14%);
+    box-shadow: 0 12px 28px rgb(0 0 0 / 24%);
+    transform: translateY(-4px) scale(0.965);
+  }
+
+  .site-header--scrolled .portfolio-menubar .p-menubar-item-link {
+    padding: 8px 10px;
+  }
+
+  .site-header--scrolled .portfolio-menubar .p-menubar-item-label {
+    font-size: 0.72rem;
+  }
+
+  .site-header--scrolled .portfolio-menubar .p-menubar-button {
+    min-width: 42px;
+    height: 40px;
+  }
+
+  .contact-button.p-button {
+    min-height: 52px;
+    padding: 0 22px;
+
+    color: #ff6c00;
+    background: transparent;
+    border: 1px solid #ff6c00;
+    border-radius: 14px;
+
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+
+    transition:
+      color 180ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease,
+      transform 180ms ease;
+
+    .p-button-label {
+      display: inline-flex;
+    }
+
+    .p-button-icon {
+      margin-left: 0.5rem;
+      font-size: 0.95rem;
+      transition: transform 180ms ease;
+    }
+
+    &:hover {
+      color: #ff6c00;
+      background: rgb(255 108 0 / 7%);
+      border-color: #ff6c00;
+
+      .p-button-icon {
+        transform: none;
+      }
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgb(255 108 0 / 30%);
+      outline-offset: 4px;
+    }
+  }
+}
+
+@media (max-width: 960px) {
+  .site-header {
+    padding: 14px 14px 0;
+  }
+
+  .site-header--scrolled {
+    padding-top: 8px;
+  }
+
+  :host ::ng-deep {
+    .portfolio-menubar.p-menubar {
+      min-height: 64px;
+      padding: 10px 10px 10px 16px;
+      border-radius: 20px;
+    }
+
+    .portfolio-menubar {
+      .p-menubar-root-list {
+        padding: 10px;
+        background: linear-gradient(180deg, rgb(38 38 38 / 98%), rgb(24 24 24 / 98%));
+        border: 1px solid rgb(255 255 255 / 8%);
+        border-radius: 18px;
+        box-shadow: 0 18px 40px rgb(0 0 0 / 18%);
+      }
+
+      .p-menubar-end {
+        margin-left: 12px;
+      }
+    }
+
+    .contact-button.p-button {
+      min-height: 52px;
+      padding: 0 14px;
+      font-size: 0.95rem;
+
+      .p-button-label {
+        display: inline-flex;
+      }
+
+      .p-button-icon {
+        margin-left: 0.5rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    padding-inline: 10px;
+  }
+
+  .site-header--scrolled {
+    padding-top: 6px;
+  }
+
+  :host ::ng-deep {
+    .portfolio-menubar.p-menubar {
+      min-height: 60px;
+      padding-inline: 14px 10px;
+    }
+
+    .portfolio-menubar .p-menubar-root-list {
+      gap: 4px;
+      padding: 8px;
+    }
+
+    .portfolio-menubar .p-menubar-item-link {
+      padding: 8px 10px;
+    }
+
+    .portfolio-menubar .p-menubar-item-label {
+      font-size: 0.7rem;
+    }
+
+    .contact-button.p-button {
+      padding-inline: 12px;
+
+      .p-button-label {
+        display: none;
+      }
+
+      .p-button-icon {
+        margin-left: 0;
+      }
+    }
+  }
+}

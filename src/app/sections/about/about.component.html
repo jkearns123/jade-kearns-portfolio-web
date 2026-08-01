@@ -1,0 +1,67 @@
+<section id="about" class="about" aria-labelledby="about-heading">
+  <div class="about__blueprint about__blueprint--top"></div>
+  <div class="about__blueprint about__blueprint--bottom"></div>
+
+  <div class="about__container">
+    <div class="about__introduction">
+      <div class="about__heading">
+        <span class="about__number">01</span>
+
+        <div>
+          <p class="about__eyebrow">About Me</p>
+          <h2 id="about-heading" class="about__title">
+            Where analysis meets development.
+          </h2>
+        </div>
+      </div>
+
+      <div class="about__summary">
+        {{ profile()?.professionalSummary }}
+      </div>
+    </div>
+
+    <div class="about__cards" aria-label="Career highlights">
+      <p-card styleClass="about__card about__card--experience">
+        <div class="about__card-icon">
+          <i class="pi pi-briefcase"></i>
+        </div>
+
+        <span class="about__card-label">Progressive experience</span>
+        <strong class="about__card-value">{{ yearsOfExperience() }}+ Years</strong>
+
+        <p>
+          Experience spanning healthcare service, medicine management,
+          managed-care operations and information technology.
+        </p>
+      </p-card>
+
+      <p-card styleClass="about__card about__card--analysis">
+        <div class="about__card-icon">
+          <i class="pi pi-sitemap"></i>
+        </div>
+
+        <span class="about__card-label">Systems analysis</span>
+        <strong class="about__card-value">{{ systemAnalystYears() }}+ Years</strong>
+
+        <p>
+          Translating complex clinical and business requirements into clear,
+          testable and maintainable software solutions.
+        </p>
+      </p-card>
+
+      <p-card styleClass="about__card about__card--development">
+        <div class="about__card-icon">
+          <i class="pi pi-code"></i>
+        </div>
+
+        <span class="about__card-label">Current direction</span>
+        <strong class="about__card-value">Full-Stack Development</strong>
+
+        <p>
+          Building practical applications with Java, Spring Boot, Angular,
+          REST APIs and relational databases.
+        </p>
+      </p-card>
+    </div>
+  </div>
+</section>

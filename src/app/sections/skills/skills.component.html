@@ -1,0 +1,61 @@
+<section id="skills" class="skills">
+  <div class="skills__blueprint skills__blueprint--top"></div>
+  <div class="skills__blueprint skills__blueprint--bottom"></div>
+
+  <div class="skills__container">
+    <div class="skills__introduction">
+      <div class="skills__heading">
+        <span class="skills__number">03</span>
+
+        <div>
+          <p class="skills__eyebrow">Technical Capability</p>
+          <h2>Skills &amp; Technologies</h2>
+        </div>
+      </div>
+
+      <p class="skills__summary">
+        The technologies and analytical capabilities I use to transform
+        requirements into practical, maintainable software solutions.
+      </p>
+
+      <div class="skills__accent">
+        <span></span>
+        <p>Analyse. Design. Develop. Deliver.</p>
+      </div>
+    </div>
+
+    <div class="skills__technology-panel">
+
+
+      @if (loading()) {
+        <div class="skills__status">
+          <i class="pi pi-spin pi-spinner"></i>
+          <span>Loading technologies</span>
+        </div>
+      } @else if (loadFailed()) {
+        <div class="skills__status">
+          <i class="pi pi-exclamation-circle"></i>
+          <span>Technologies could not be loaded</span>
+        </div>
+      } @else {
+        <div class="skills__grid">
+          @for (skill of skills(); track skill.publicId) {
+            <article
+              class="skills__item"
+              [title]="skill.description"
+            >
+              <div class="skills__icon">
+                <i [class]="skill.icon"></i>
+              </div>
+
+              <div class="skills__item-copy">
+                <h3>{{ skill.name }}</h3>
+                <p>{{ skill.description }}</p>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

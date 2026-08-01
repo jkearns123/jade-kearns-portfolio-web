@@ -1,0 +1,30 @@
+<header class="site-header" [class.site-header--scrolled]="isScrolled()">
+  <p-menubar
+    [model]="menuItems"
+    styleClass="portfolio-menubar"
+    ariaLabel="Main navigation"
+  >
+    <ng-template #start>
+  <a
+    class="portfolio-code-logo"
+    href="#home"
+    aria-label="Go to home"
+    title="Home"
+  >
+    <span aria-hidden="true">&lt;/&gt;</span>
+  </a>
+</ng-template>
+
+    <ng-template #end>
+      <p-button
+        label="Get in touch"
+        icon="pi pi-arrow-right"
+        iconPos="right"
+        styleClass="contact-button"
+        ariaLabel="Go to contact section"
+        size="small"
+        (onClick)="scrollToContact()"
+      />
+    </ng-template>
+  </p-menubar>
+</header>

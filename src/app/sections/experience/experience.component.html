@@ -1,0 +1,92 @@
+<section id="experience" class="experience">
+  <div class="experience__blueprint experience__blueprint--left"></div>
+  <div class="experience__blueprint experience__blueprint--right"></div>
+
+  <div class="experience__container">
+    <header class="experience__heading">
+      <span class="experience__number">02</span>
+
+      <div>
+        <p class="experience__eyebrow">Career Journey</p>
+        <h2>Professional Experience</h2>
+
+        <p class="experience__introduction">
+          A career spanning healthcare service, medicine management, operational
+          leadership, systems analysis and software solution design.
+        </p>
+      </div>
+    </header>
+
+    <div class="experience__timelines">
+  <div class="experience__timeline-column">
+    <p class="experience__timeline-label">Recent Experience</p>
+
+    <p-timeline
+      [value]="recentExperiences()"
+      styleClass="experience__timeline"
+    >
+      <ng-template #opposite let-experience>
+        <span class="experience__date">
+          {{ experience.startYear }}–{{ experience.endYear }}
+        </span>
+      </ng-template>
+
+      <ng-template #marker let-experience>
+        <span class="experience__marker">
+          <i [class]="experience.icon"></i>
+        </span>
+      </ng-template>
+
+      <ng-template #content let-experience>
+        <article class="experience__card">
+          <h3>{{ experience.jobTitle }}</h3>
+
+          <p class="experience__company">
+            {{ experience.company }}
+          </p>
+
+          <p class="experience__description">
+            {{ experience.description }}
+          </p>
+        </article>
+      </ng-template>
+    </p-timeline>
+  </div>
+
+  <div class="experience__timeline-column">
+    <p class="experience__timeline-label">Earlier Experience</p>
+
+    <p-timeline
+      [value]="earlierExperiences()"
+      styleClass="experience__timeline"
+    >
+      <ng-template #opposite let-experience>
+        <span class="experience__date">
+          {{ experience.startYear }}–{{ experience.endYear }}
+        </span>
+      </ng-template>
+
+      <ng-template #marker let-experience>
+        <span class="experience__marker">
+          <i [class]="experience.icon"></i>
+        </span>
+      </ng-template>
+
+      <ng-template #content let-experience>
+        <article class="experience__card">
+          <h3>{{ experience.jobTitle }}</h3>
+
+          <p class="experience__company">
+            {{ experience.company }}
+          </p>
+
+          <p class="experience__description">
+            {{ experience.description }}
+          </p>
+        </article>
+      </ng-template>
+    </p-timeline>
+  </div>
+</div>
+  </div>
+</section>
