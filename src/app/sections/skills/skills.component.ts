@@ -1,9 +1,7 @@
-import { DecimalPipe } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
-import { catchError, finalize, map, of } from 'rxjs';
-import { SkillService } from '../../core/services/skill.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { finalize, map } from 'rxjs';
+import { SkillService } from '../../core/services/skill.service';
 
 interface SkillResponse {
   publicId: string;
@@ -20,7 +18,7 @@ interface DisplaySkill extends SkillResponse {
 
 @Component({
   selector: 'app-skills',
-  imports: [DecimalPipe],
+  imports: [],
   templateUrl: './skills.component.html',
   styleUrl: './skills.component.scss',
 })
